@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad Educativa Edilfo Bennett Angulo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf8fc;
+    color: #222;
+}
+
+/* ENCABEZADO */
+header {
+    background: white;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.banner {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.logo {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    margin: 15px auto;
+}
+
+header h1 {
+    color: #008eae;
+    font-size: 28px;
+}
+
+header p {
+    color: #444;
+    margin-top: 8px;
+}
+
+/* MENU */
+nav {
+    background: #008eae;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 10px;
+}
+
+nav button {
+    border: none;
+    background: white;
+    color: #007b99;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+nav button:hover {
+    background: #bceefa;
+    transform: scale(1.05);
+}
+
+/* CONTENIDO */
+.contenido {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0002;
+    min-height: 400px;
+}
+
+.pagina {
+    display: none;
+}
+
+.pagina.activa {
+    display: block;
+}
+
+h2 {
+    color: #008eae;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+h3 {
+    color: #007c9d;
+    margin: 20px 0 10px;
+}
+
+p {
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+/* TARJETAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background: #e7f8fc;
+    border-left: 5px solid #009cbd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+/* EVENTOS */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.evento {
+    background: #e7f8fc;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.evento img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.evento h3 {
+    padding: 10px;
+}
+
+/* CONTACTO */
+.contacto {
+    background: #e7f8fc;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.contacto p {
+    margin: 10px 0;
+}
+
+/* BOTON VOLVER */
+.volver {
+    background: #008eae;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.volver:hover {
+    background: #006c85;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background: #007e9e;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+footer p {
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    .banner {
+        height: 140px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    nav button {
+        width: 45%;
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    .contenido {
+        margin: 15px;
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+
+    <!-- BANNER DE LA INSTITUCION -->
+    <img src="banner.jpg"
+         alt="Banner de la institución"
+         class="banner">
+
+    <!-- SELLO INSTITUCIONAL -->
+    <img src="sello.png"
+         alt="Sello institucional"
+         class="logo">
+
+    <h1>UNIDAD EDUCATIVA FISCAL</h1>
+    <h1>EDILFO BENNETT ANGULO</h1>
+
+    <p><b>ESTUDIO, CULTURA Y CIENCIA</b></p>
+    <p>Propicia N.º 4 - Esmeraldas, Ecuador</p>
+
+</header>
+
+<!-- MENU PRINCIPAL -->
+<nav>
+    <button onclick="mostrarPagina('inicio')">Inicio</button>
+
+    <button onclick="mostrarPagina('somos')">
+        Quiénes somos
+    </button>
+
+    <button onclick="mostrarPagina('oferta')">
+        Oferta académica
+    </button>
+
+    <button onclick="mostrarPagina('eventos')">
+        Eventos
+    </button>
+
+    <button onclick="mostrarPagina('contacto')">
+        Contacto
+    </button>
+</nav>
+
+<main class="contenido">
+
+<!-- INICIO -->
+<section id="inicio" class="pagina activa">
+
+    <h2>¡Bienvenidos a nuestra institución!</h2>
+
+    <p>
+    La Unidad Educativa Fiscal Edilfo Bennett Angulo
+    les da la más cordial bienvenida a su página web
+    institucional.
+    </p>
+
+    <p>
+    Somos una institución educativa comprometida con
+    la formación académica, cultural y humana de nuestros
+    estudiantes, promoviendo valores, conocimientos y
+    habilidades para construir un futuro mejor.
+    </p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>📚 Educación</h3>
+            <p>Formamos estudiantes con conocimientos
+            y capacidades para la vida.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🤝 Valores</h3>
+            <p>Promovemos el respeto, la responsabilidad
+            y la solidaridad.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🎓 Excelencia</h3>
+            <p>Trabajamos por una educación de calidad
+            para todos.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUIENES SOMOS -->
+<section id="somos" class="pagina">
+
+    <h2>¿Quiénes somos?</h2>
+
+    <p>
+    La Unidad Educativa Fiscal Edilfo Bennett Angulo
+    es una institución dedicada a brindar educación
+    a niños, niñas y jóvenes, contribuyendo a su
+    desarrollo académico, personal y social.
+    </p>
+
+    <h3>Historia de la institución</h3>
+
+    <p>
+    La Unidad Educativa Edilfo Bennett Angulo forma
+    parte de la comunidad educativa de la provincia
+    de Esmeraldas. Su labor educativa busca ofrecer
+    oportunidades de aprendizaje y superación a las
+    nuevas generaciones.
+
+    A través del tiempo, la institución ha trabajado
+    para fortalecer la educación, la cultura y la
+    ciencia, preparando estudiantes capaces de
+    contribuir positivamente a la sociedad.
+    </p>
+
+    <h3>Misión</h3>
+
+    <p>
+    Brindar una educación integral, inclusiva y de
+    calidad, formando estudiantes responsables,
+    críticos, creativos y solidarios, mediante el
+    desarrollo de conocimientos, valores y habilidades
+    que les permitan enfrentar los desafíos de la vida.
+    </p>
+
+    <h3>Visión</h3>
+
+    <p>
+    Ser una institución educativa reconocida por su
+    excelencia académica, formación en valores e
+    innovación educativa, promoviendo estudiantes
+    preparados para continuar sus estudios y aportar
+    al desarrollo de la sociedad.
+    </p>
+
+    <button class="volver" onclick="mostrarPagina('inicio')">
+        Volver al inicio
+    </button>
+
+</section>
+
+
+<!-- OFERTA ACADEMICA -->
+<section id="oferta" class="pagina">
+
+    <h2>Nuestra oferta académica</h2>
+
+    <p>
+    La Unidad Educativa Fiscal Edilfo Bennett Angulo
+    ofrece formación educativa desde los primeros
+    niveles de educación hasta el Bachillerato.
+    </p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>Educación Inicial</h3>
+            <p>Inicial 1</p>
+            <p>Inicial 2</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Educación General Básica</h3>
+            <p>Preparatoria</p>
+            <p>Básica Elemental</p>
+            <p>Básica Media</p>
+            <p>Básica Superior</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Bachillerato Técnico</h3>
+            <p>Soporte Informática</p>
+            <p>gestión financiera y contable</p>
+        </div>
+
+    </div>
+
+    <button class="volver" onclick="mostrarPagina('inicio')">
+        Volver al inicio
+    </button>
+
+</section>
+
+
+<!-- EVENTOS -->
+<section id="eventos" class="pagina">
+
+    <h2>Eventos institucionales</h2>
+
+    <p>
+    Nuestra institución realiza diferentes actividades
+    académicas, deportivas, culturales y sociales que
+    permiten la integración de toda la comunidad educativa.
+    </p>
+
+    <div class="galeria">
+
+        <div class="evento">
+            <img src="juegos.jpg"
+                 alt="Juegos deportivos institucionales">
+            <h3>Juegos deportivos</h3>
+            <p>Actividades deportivas que fomentan
+            el compañerismo, la disciplina y el trabajo
+            en equipo.</p>
+        </div>
+
+        <div class="evento">
+            <img src="juramento.jpg"
+                 alt="Juramento institucional">
+            <h3>Juramento de la institución</h3>
+            <p>Acto solemne donde nuestros estudiantes
+            demuestran respeto y compromiso con
+            los valores institucionales.</p>
+        </div>
+
+        <div class="evento">
+            <img src="graduacion.jpg"
+                 alt="Graduación de estudiantes">
+            <h3>Graduación</h3>
+            <p>Celebramos los logros y esfuerzos
+            de nuestros estudiantes al culminar
+            una etapa de su formación académica.</p>
+        </div>
+
+    </div>
+
+    <button class="volver" onclick="mostrarPagina('inicio')">
+        Volver al inicio
+    </button>
+
+</section>
+
+
+<!-- CONTACTO -->
+<section id="contacto" class="pagina">
+
+    <h2>Información de contacto</h2>
+
+    <div class="contacto">
+
+        <h3>Datos de la institución</h3>
+
+        <p> 📧 <b>Correo electrónico:</b>
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJNwgMWvTqTXTMNBJcLSPxMkFshvrJxXXjxxMLhBxsBCKVjBGCncncZqrmjphTPvwKQrzsq" target="_blank">edilfobennettangulo_@gamil.com</a> </p>
+
+        <p>📞 <b>Teléfono:</b>
+        062-703-351</p>
+
+        <p>📍 <b>Ubicación:</b>
+        Propicia N.º 4, Esmeraldas, Ecuador.</p>
+
+    </div>
+
+    <div class="contacto">
+
+        <h3>Autoridades institucionales</h3>
+
+        <p><b>Rectora:</b> Elsa Cuero Velazco</p>
+
+        <p><b>Vicerrectores:</b></p>
+        <p>Melbin Caicedo Gorosale</p>
+        <p>Nadia Gomes Bolaños</p>
+
+    </div>
+
+    <div class="contacto">
+
+        <h3>Inspectores</h3>
+
+        <p>Yamil Lopez Alban</p>
+
+        <p>Annabel Barcia Balde</p>
+
+    </div>
+
+    <button class="volver" onclick="mostrarPagina('inicio')">
+        Volver al inicio
+    </button>
+
+</section>
+
+</main>
+
+<!-- PIE DE PAGINA -->
+<footer>
+
+    <p><b>Unidad Educativa Fiscal
+    Edilfo Bennett Angulo</b></p>
+
+    <p>Estudio, Cultura y Ciencia</p>
+
+    <p>Propicia N.º 4 - Esmeraldas, Ecuador</p>
+
+    <p>© 2026 Todos los derechos reservados.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT PARA CAMBIAR DE PAGINA -->
+<script>
+
+function mostrarPagina(id) {
+
+    let paginas = document.querySelectorAll('.pagina');
+
+    paginas.forEach(function(pagina) {
+        pagina.classList.remove('activa');
+    });
+
+    document.getElementById(id).classList.add('activa');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+</script>
+
+</body>
+</html>
